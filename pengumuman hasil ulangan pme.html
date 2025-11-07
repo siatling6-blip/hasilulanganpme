@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pengumuman Hasil Ulangan PME Kelas 12</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f7f5e8;
+        color: #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+      .container {
+        background-color: #e0f5d0;
+        border-radius: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        padding: 30px;
+        text-align: center;
+        width: 90%;
+        max-width: 500px;
+      }
+      h1 {
+        color: #3b6b46;
+        margin-bottom: 10px;
+      }
+      select,
+      input {
+        width: 80%;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 10px;
+        border: 1px solid #aaa;
+        font-size: 16px;
+      }
+      button {
+        background-color: #3b6b46;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      button:hover {
+        background-color: #2f5337;
+      }
+      .result {
+        margin-top: 20px;
+        background-color: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        display: none;
+      }
+      .motivasi {
+        margin-top: 10px;
+        color: #2f5337;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Pengumuman Hasil Ulangan<br />PME Kelas 12</h1>
+      <p>Masukkan nama dan pilih kelas Anda:</p>
+      <input type="text" id="nama" placeholder="Masukkan nama lengkap" />
+      <select id="kelas">
+        <option value="">Pilih Kelas</option>
+        <option>XII AKL 1</option>
+        <option>XII AKL 2</option>
+        <option>XII PM 1</option>
+        <option>XII PM 2</option>
+        <option>XII PM 3</option>
+        <option>XII TJKT</option>
+      </select>
+      <button onclick="cariNilai()">Cek Hasil</button>
+
+      <div class="result" id="hasil">
+        <h3 id="hasilNama"></h3>
+        <p id="hasilKelas"></p>
+        <p id="hasilNilai"></p>
+        <p class="motivasi" id="motivasi"></p>
+        <button onclick="kembali()">Kembali</button>
+      </div>
+    </div>
+
+    <script>
+      const dataNilai = {
+        "CLORENSYA CATRIEN|XII AKL 2": 98.5,
+        "CELSI OLIVIA|XII AKL 2": 28.5,
+        "BUI CHIAN|XII AKL 2": 64,
+        "ANGELIA LING ARMANDA|XII AKL 2": 95.5,
+        "ALDY HERIANUS|XII AKL 2": 73,
+        "AGUS SUCIANTO|XII AKL 2": 65.5,
+        "BONG JUN JUN|XII AKL 2": 79,
+        "APRILIABLE KIRA MANSARI|XII AKL 2": 76.5,
+        "REINSWIS|XII PM 2": 78.5,
+        "YESSIKA|XII PM 3": 77.5,
+        "ANISA PUTRI|XII AKL 2": 88,
+        "WENSY FRANSISKA FAM|XII PM 3": 49,
+        "SUMARNI|XII PM 3": 64.5,
+        "STEVEN|XII PM 3": 65,
+        "RICOBEN|XII PM 1": 58.5,
+        "DAVIN KURNIAWAN|XII AKL 1": 75,
+        "DESVITA|XII AKL 2": 72,
+        "CINDY|XII AKL 2": 97,
+        "ELLEN NG|XII AKL 2": 73,
+        "CHARLES FERNANDO|XII TJKT": 97,
+        "FELISITAS ALVERINA|XII AKL 2": 98.5,
+        "CHRISTINE ANGEL|XII AKL 2": 83.5,
+        "SUFI|XII AKL 2": 95.5,
+        "SANTI YULIANTI|XII AKL 2": 95,
+        "FLORA|XII AKL 2": 94,
+        "LENY|XII AKL 2": 94,
+        "JONLY|XII AKL 2": 91,
+        "JULITA|XII AKL 2": 91,
+        "RIAN VISKA|XII AKL 2": 93,
+        "VANIA ANGELICA|XII AKL 2": 91,
+        "WILLIAM WONG|XII AKL 1": 86.5,
+        "JERRY PUI|XII AKL 1": 94.5,
+        "LAURA|XII AKL 1": 94,
+        "RISKA TRIHARTANTI|XII AKL 1": 92.5,
+        "FIOREN ALESSIA|XII TJKT": 92.5,
+        "FIOREN EVELYN|XII TJKT": 86.5,
+        "SILVI SOFIA|XII PM 2": 92.5,
+        KENDRICK: " 65| XII PM 3",
+        SHINTRYA: "46.5|XII PM 2",
+        "KRISTIAN ROBEN": "64.5|XII PM 3",
+        KESIA: "63|XII PM 2",
+        "RIO SANTOSO": "59.5|XII PM 2",
+        VITA: " 46.5|XII PM 1",
+        "RENDY ": "62|XII PM 2",
+        VINSON: " 72|XII PM 1",
+        "VERONICA LEE": "69|XII PM 1",
+        VELECIA: "77|XII PM 1",
+        "TAN TAN": "77.5|XII PM 1",
+        MELLISSA: "53|XII PM 2",
+        "SULY SAPUTRI": "80|XII PM 1",
+        "STEVANNY ANANTA": "65.5|XII PM 1",
+        "MUN SAN": "49|XII PM 1",
+        "MERCY FELICA XHIAUW": "85|XII AKL 1",
+        KEVIN: "61|XII PM 2",
+        "KUI CHOI": "56|XII PM 3",
+        KALUN: "72| XII PM 2",
+        "FRANKIE ELLEN": "52|XII PM 2",
+        "DWI MELIANI": "42|XII TJKT",
+        HANY: "88|XII PM 3",
+        "FELIX CHANDRA": "94|XII PM 3",
+        RIANI: "56.5|XII PM 3",
+        "CHELSEA OLIVIA": "65.5|XII AKL 1",
+        "BRENDA MHEY": "55.5|XII AKL 1",
+        "ARCHY VERLYE GRASCEA": "50.5|XII AKL 1",
+        "A SIAN": "79|XII AKL 1",
+        "SOFIE STEFANIE": "65.5|XII PM 3",
+        FLORA: "94| XII AKL 2",
+        JONLY: "91|XII AKL 2",
+        "HERLAMBANG BUDI SANGKONO": "70.5|XII AKL 2",
+        SHERLY: "72.5|XII AKL 2",
+        SENIYANTI: "73.5|XII PM 2",
+        OKTAVIA: "56|XII PM 2",
+        NICKY: " 77.5|XII PM 2",
+        OKTAVIA: "41.5|XII PM 1",
+        SUFI: "95.5|XII AKL 2",
+        "LOUIS MARCHVIN": "85.5|XII PM 2",
+        "SANTI YULIANTI": "95|XII AKL 2",
+        "PING PING": "78.5|XII PM 1",
+        "WILLIAM WONG": "86.5|XII AKL 1",
+        "ALEXANDRE CHRISTIE": "73|XII AKL 1",
+        "CINDY DEWITA": "88.5|XII AKL 1",
+        FRANKY: "62|XII AKL 1",
+        "JENIFER LIU": "89.5|XII AKL 1",
+        "JERRY PUI": "94.5|XII AKL 1",
+        "KEVIN MULIAWAN": " 73.5|XII AKL 1",
+        "KHIET JIU": "63|XII AKL 1",
+        LAURA: "94|XII AKL 1",
+        "LIE MUNG": "86| XII AKL 1",
+        MELLY: "73.5 |XII AKL 1",
+        "JOSHUA NATHAN": "57|XII AKL 2",
+        JULITA: " 91| XII AKL 2",
+        "KELLY NOVELITA": "70|XII AKL 2",
+        LENY: "94|XII AKL 2",
+        "LIONIL SIAUPUTRA": "70|XII AKL 2",
+        "MELISA CLAUDIA": " 73.5|XII AKL 2",
+        OKTAPIA: "40|XII AKL 2",
+        RENO: "67.5| XII AKL 2",
+        "RIAN VISKA": " 93| XII AKL 2",
+        "VANIA ANGELICA": "91|XII AKL 2",
+        "VICKY LAUNARDY": "63| XII AKL 2",
+        YERIKO: "75|XII AKL 1",
+        "RIONALDO FRANSISCO": "62.5| XII PM 1",
+        "SHAN HO": "75| XII PM 1",
+        OKTAVIA: "60.5| XII PM 3",
+        RAINY: "67| XII PM 3",
+        ROSALYNDA: "82|XII PM 1",
+        "JOHAN ELVIS GUNAWAN": "54.5|XII PM 3",
+        KELWIN: "32.5|XII PM 3",
+        "RIVAL FAHREZA": "63|XII PM 3",
+        "MERCYA HEARTYN": "66|XII PM 3",
+        "LIE CHUI MIE": "68.5|XII PM 3",
+        "JIU LI": " 56|XII TJKT",
+        "JENNIFER VILLYIHA": "48.5|XII TJKT",
+        JELLYA: "65.5|XII TJKT",
+        "FIOREN ALESSIA": "92.5|XII TJKT",
+        "FIOREN EVELYN": "86.5|XII TJKT",
+        "FIVIA NIARTI": "72|XII TJKT",
+        GUNAWAN: "46| XII TJKT",
+        "HOKIGAWA NGUI ARISTA": "31.5| XII TJKT",
+        MERRY: "88|XII AKL 1",
+        "MIAU LING": "81|XII AKL 1",
+        "NIRMALA RISYA ISLAMI": "86.5|XII AKL 1",
+        NITA: "78|XII AKL 1",
+        "RENO HERYANTO": " 73.5|XII AKL 1",
+        RIO: "67.5|XII AKL 1",
+        SOFIYANI: "72|XII AKL 1",
+        SERVIA: "82|XII AKL 1",
+        FELICIA: " 68.5|XII PM 3",
+        "RISKA TRIHARTANTI": "92.5|XII AKL 1",
+        "LOUIS LIE": "67|XII PM 2",
+        "CHRISTIAN VINCENT ANTONI": "66|XII PM 3",
+        VAREN: "63|XII PM 2",
+        "STEVEN AGUSTIAN": "54.5|XII PM 2",
+        "STEFFANIE ALMER": "88|XII AKL 1",
+        "DYLAN MARCZELL SETIAWAN": "61.5|XII PM 3",
+        ANGEL: "61.5|XII PM 3",
+      };
+
+      function cariNilai() {
+        const nama = document.getElementById("nama").value.trim().toUpperCase();
+        const kelas = document.getElementById("kelas").value;
+        const key = `${nama}|${kelas}`;
+        const hasil = document.getElementById("hasil");
+
+        if (!nama || !kelas) {
+          alert("Harap masukkan nama dan pilih kelas terlebih dahulu.");
+          return;
+        }
+
+        if (dataNilai[key] !== undefined) {
+          document.getElementById("hasilNama").textContent = "Nama: " + nama;
+          document.getElementById("hasilKelas").textContent = "Kelas: " + kelas;
+          document.getElementById("hasilNilai").textContent =
+            "Nilai: " + dataNilai[key];
+          let nilai = dataNilai[key];
+          let motivasi = "";
+          if (nilai >= 90) motivasi = "Luar biasa! Pertahankan prestasimu 🌟";
+          else if (nilai >= 75)
+            motivasi = "Kerja bagus! Terus tingkatkan semangatmu 💪";
+          else if (nilai >= 60)
+            motivasi = "Sudah cukup baik, tapi masih bisa lebih baik lagi!";
+          else
+            motivasi =
+              "Jangan menyerah, setiap usaha pasti membuahkan hasil 🌱";
+          document.getElementById("motivasi").textContent = motivasi;
+          hasil.style.display = "block";
+        } else {
+          alert("Nama tidak ditemukan. Periksa ejaan nama dan kelas Anda.");
+        }
+      }
+
+      function kembali() {
+        document.getElementById("hasil").style.display = "none";
+        document.getElementById("nama").value = "";
+        document.getElementById("kelas").value = "";
+      }
+    </script>
+  </body>
+</html>
